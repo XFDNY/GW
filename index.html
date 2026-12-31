@@ -6,6 +6,44 @@
 <title>首页 - 湖北鑫福地能源</title>
 <meta name="description" content="湖北鑫福地能源静态站点首页：资讯动态、公司介绍、公司业务、科技创新、社会责任与服务中心。">
 <link rel="stylesheet" href="站点样式.css">
+<style>
+/* ===== 首页公司业务板块（与公司业务页内容保持一致） ===== */
+.home-biz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.home-biz-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+ border-radius:14px;padding:24px 24px 20px;overflow:hidden;box-shadow:0 8px 22px rgba(20,30,50,.05);transition:.2s}
+.home-biz-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),#e45b6d)}
+.home-biz-card:nth-child(2)::before{background:linear-gradient(90deg,#12456e,#117c86)}
+.home-biz-card:nth-child(3)::before{background:linear-gradient(90deg,#117c86,#43b6a7)}
+.home-biz-card:nth-child(4)::before{background:linear-gradient(90deg,#b9821f,var(--gold))}
+.home-biz-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(20,30,50,.11)}
+.home-biz-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.home-biz-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;
+ background:#fdf0f2;color:var(--red)}
+.home-biz-card:nth-child(2) .home-biz-icon{background:#eef6f8;color:#126b78}
+.home-biz-card:nth-child(3) .home-biz-icon{background:#edf8f5;color:#0d7568}
+.home-biz-card:nth-child(4) .home-biz-icon{background:#fff7e8;color:#a66f16}
+.home-biz-icon svg{width:28px;height:28px}
+.home-biz-head h3{margin:0;font-size:20px;line-height:1.35}
+.home-biz-head small{display:block;margin-top:3px;font-size:13px;color:var(--ink-2);font-weight:400}
+.home-biz-desc{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;line-height:1.85;text-align:justify}
+.home-biz-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.home-biz-list li{position:relative;padding-left:24px;font-size:14px;line-height:1.65;color:var(--ink)}
+.home-biz-list li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;
+ background:rgba(200,16,46,.1);color:var(--red);font-size:11px;font-weight:700;display:grid;place-items:center}
+.home-biz-card:nth-child(2) .home-biz-list li::before{background:rgba(18,107,120,.1);color:#126b78}
+.home-biz-card:nth-child(3) .home-biz-list li::before{background:rgba(13,117,104,.1);color:#0d7568}
+.home-biz-card:nth-child(4) .home-biz-list li::before{background:rgba(166,111,22,.12);color:#a66f16}
+.home-biz-more{margin-top:auto;display:inline-flex;align-items:center;gap:5px;color:var(--red);font-size:14px;font-weight:700}
+.home-biz-more:hover{text-decoration:underline}
+.home-biz-cta{margin-top:20px;padding:20px 24px;border-radius:14px;color:#fff;
+ background:linear-gradient(120deg,#12456e,#0d6872);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.home-biz-cta b{display:block;font-size:18px;margin-bottom:4px}
+.home-biz-cta span{display:block;color:rgba(255,255,255,.82);font-size:14px;line-height:1.7}
+.home-biz-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:7px;
+ background:#fff;color:#12456e;font-weight:700;white-space:nowrap}
+.home-biz-cta a:hover{background:#fff4d8}
+@media (max-width:900px){.home-biz-grid{grid-template-columns:1fr}.home-biz-card{padding:21px 19px}.home-biz-cta{padding:19px}}
+</style>
 </head>
 <body data-page="首页">
 <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -47,7 +85,7 @@
   </div>
 </header>
 <nav class="mainnav" id="primaryNav" aria-label="主导航">
-  <div class="wrap nav-row"><div class="nav-item active"><a class="nav-link" href="首页.html">首页</a></div><div class="nav-item"><a class="nav-link" href="资讯动态.html">资讯动态<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="资讯动态.html">公司要闻</a><a href="资讯动态.html">综合新闻</a><a href="资讯动态.html">媒体聚焦</a><a href="资讯动态.html">国资动态</a></div></div></div><div class="nav-item"><a class="nav-link" href="公司介绍.html">公司介绍<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司介绍.html">公司概况</a><a href="公司介绍.html">公司领导</a><a href="公司介绍.html">董事会</a><a href="公司介绍.html">组织架构</a><a href="公司介绍.html">企业文化</a></div></div></div><div class="nav-item"><a class="nav-link" href="公司业务.html">公司业务<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司业务.html">煤炭</a><a href="公司业务.html">电力</a><a href="公司业务.html">化工</a><a href="公司业务.html">运输</a></div></div></div><div class="nav-item"><a class="nav-link" href="科技创新.html">科技创新</a></div><div class="nav-item"><a class="nav-link" href="社会责任.html">社会责任<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="社会责任.html">可持续发展报告</a><a href="社会责任.html">履责实践</a><a href="社会责任.html">优秀案例</a><a href="社会责任.html">公益项目</a><a href="社会责任.html">相关荣誉</a></div></div></div><div class="nav-item"><a class="nav-link" href="服务中心.html">服务中心<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="服务中心.html">生态协作平台</a><a href="服务中心.html">国能e招</a><a href="服务中心.html">国能e购</a><a href="服务中心.html">国能e商</a><a href="服务中心.html">国能e电</a><a href="服务中心.html">国能e链</a><a href="服务中心.html">擎源大模型（电力）</a><a href="服务中心.html">擎源大模型（煤炭）</a><a href="服务中心.html">煤基新材料现代产业链共链平台</a><a href="服务中心.html">人才招聘</a></div></div></div><div class="nav-item"><a class="nav-link" href="信息公开.html">信息公开<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="信息公开.html">组织架构</a><a href="信息公开.html">安全环保情况</a><a href="信息公开.html">主要财务情况</a><a href="信息公开.html">公示公告</a><a href="信息公开.html">人事信息</a><a href="信息公开.html">监督举报</a></div></div></div></div>
+  <div class="wrap nav-row"><div class="nav-item active"><a class="nav-link" href="首页.html">首页</a></div><div class="nav-item"><a class="nav-link" href="资讯动态.html">资讯动态<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="资讯动态.html">公司要闻</a><a href="资讯动态.html">综合新闻</a><a href="资讯动态.html">媒体聚焦</a><a href="资讯动态.html">国资动态</a></div></div></div><div class="nav-item"><a class="nav-link" href="公司介绍.html">公司介绍<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司介绍.html">公司概况</a><a href="公司介绍.html">公司领导</a><a href="公司介绍.html">董事会</a><a href="公司介绍.html">组织架构</a><a href="公司介绍.html">企业文化</a></div></div></div><div class="nav-item"><a class="nav-link" href="公司业务.html">公司业务<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司业务.html">电力与机电</a><a href="公司业务.html">新能源工程</a><a href="公司业务.html">专业工程施工</a><a href="公司业务.html">项目管理与配套</a></div></div></div><div class="nav-item"><a class="nav-link" href="科技创新.html">科技创新</a></div><div class="nav-item"><a class="nav-link" href="社会责任.html">社会责任<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="社会责任.html">可持续发展报告</a><a href="社会责任.html">履责实践</a><a href="社会责任.html">优秀案例</a><a href="社会责任.html">公益项目</a><a href="社会责任.html">相关荣誉</a></div></div></div><div class="nav-item"><a class="nav-link" href="服务中心.html">服务中心<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="服务中心.html">生态协作平台</a><a href="服务中心.html">国能e招</a><a href="服务中心.html">国能e购</a><a href="服务中心.html">国能e商</a><a href="服务中心.html">国能e电</a><a href="服务中心.html">国能e链</a><a href="服务中心.html">擎源大模型（电力）</a><a href="服务中心.html">擎源大模型（煤炭）</a><a href="服务中心.html">煤基新材料现代产业链共链平台</a><a href="服务中心.html">人才招聘</a></div></div></div><div class="nav-item"><a class="nav-link" href="信息公开.html">信息公开<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="信息公开.html">组织架构</a><a href="信息公开.html">安全环保情况</a><a href="信息公开.html">主要财务情况</a><a href="信息公开.html">公示公告</a><a href="信息公开.html">人事信息</a><a href="信息公开.html">监督举报</a></div></div></div></div>
 </nav>
 <main id="main">
 <section class="hero">
@@ -80,7 +118,7 @@
   <div class="wrap hero-inner">
     <p class="hero-kicker">China Energy · Driving force for constant progress</p>
     <h1 class="hero-title">旗帜领航&nbsp;&nbsp;干在实处&nbsp;&nbsp;走在前列</h1>
-    <p class="hero-sub">全面建设世界一流新型能源供应商&nbsp;·&nbsp;2026年世界500强第108位</p>
+    <p class="hero-sub">全面打造世界一流新型建设服务商&nbsp;·&nbsp;力争2036年世界500强第100位</p>
     <div class="hero-actions">
       <a class="btn btn-light" href="公司介绍.html">了解公司</a>
       <a class="btn btn-ghost" href="资讯动态.html">最新资讯</a>
@@ -122,9 +160,9 @@
 
 <section class="block alt">
   <div class="wrap">
-    <div class="sec-head"><h2>公司介绍</h2><span class="sec-note">全面建设世界一流新型能源供应商</span>
+    <div class="sec-head"><h2>公司介绍</h2><span class="sec-note">全面打造世界一流新型建设服务商</span>
       <a class="more" href="公司介绍.html">查看全部 ＋</a></div>
-    <div class="stat-row"><div class="stat"><span class="stat-num">1/6</span><span class="stat-label">煤炭产销量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/4</span><span class="stat-label">电煤供应量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/8</span><span class="stat-label">发电量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/8</span><span class="stat-label">供热量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/9</span><span class="stat-label">铁路货运量</span><span class="stat-sub">约占全国</span></div></div>
+    <!-- <div class="stat-row"><div class="stat"><span class="stat-num">1/6</span><span class="stat-label">煤炭产销量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/4</span><span class="stat-label">电煤供应量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/8</span><span class="stat-label">发电量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/8</span><span class="stat-label">供热量</span><span class="stat-sub">约占全国</span></div><div class="stat"><span class="stat-num">1/9</span><span class="stat-label">铁路货运量</span><span class="stat-sub">约占全国</span></div></div> -->
     <div class="intro-card">
       <p>湖北鑫福地能源建设有限公司是成立于 2018 年 10 月，注册资金RMB800 万元整。公司位于武汉西南京港澳高速 G4、长江与汉江交汇处“高山流水遇知音”的故乡－蔡甸，交通十分便利。</p>
       <p>公司是以电力线路、电力设备、机电设备的安装、技术服务；太阳能及风能工程安装、施工；太阳能及风能技术咨询；电力工程施工总承包；城市及道路照明工程、环保工程、消防工程、电子智能化工程的施工；建设工程项目咨询、项目管理；新能源项目技术开发、技术咨询、技术推广、建设、维护；机电设备、高低压配电设备、消防器材、电缆桥架的销售；建筑劳务分包，为用户提供节能优质施工方案的专业化公司。</p>
@@ -134,13 +172,90 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="homeBusiness">
   <div class="wrap">
-    <div class="sec-head"><h2>公司业务</h2><span class="sec-note">全产业链布局&nbsp;·&nbsp;能源保障筑基石</span>
-      <a class="more" href="公司业务.html">查看全部 ＋</a></div>
-    <p class="lead">湖北鑫福地公司胸怀“国之大者”，增产增供、稳价稳市，积极服从服务国家战略、保障湖北鑫福地安全、助力国民经济稳增长，推动煤炭安全绿色智能、煤电清洁高效稳定、现代煤化工高端多元低碳、运输物流协同一体、新能源多元创新规模化发展，全力担当能源强国顶梁柱、能源供应压舱石、能源革命排头兵。</p>
-    <div class="biz-tabs" role="tablist"><button class="biz-tab active" type="button" role="tab" aria-selected="true" data-biz="煤炭">01&nbsp;煤炭</button><button class="biz-tab" type="button" role="tab" aria-selected="false" data-biz="电力">02&nbsp;电力</button><button class="biz-tab" type="button" role="tab" aria-selected="false" data-biz="化工">03&nbsp;化工</button><button class="biz-tab" type="button" role="tab" aria-selected="false" data-biz="运输">04&nbsp;运输</button></div>
-    <div class="biz-panels"><div class="biz-panel active" role="tabpanel" data-biz-panel="煤炭"><div class="biz-fig"><svg class="biz-img" viewBox="0 0 200 160" role="img" aria-label="煤炭板块示意图"><defs><linearGradient id="g煤" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a4a"/><stop offset="1" stop-color="#c8102e"/></linearGradient></defs><rect width="200" height="160" rx="10" fill="url(#g煤)"/><path d="M20 120c30-60 70-70 110-40-25-35 10-70 50-50-40-45 30-80 70-40 35 32 20 70-10 80 30 10 40 40 20 60z" fill="#fff" opacity=".18"/></svg></div><div class="biz-body"><h3>煤炭板块</h3><p>湖北鑫福地公司是全球最大的煤炭产销公司，拥有世界首个2亿吨级的神东矿区，在产煤矿78座，其中千万吨以上产能煤矿27座，建成世界首套8.8米高超大采高智能工作面。自产煤长期保持月产5000万吨峰值水平，实现长周期、高负荷稳定供应，主要生产安全技术指标、综合竞争力世界领先。</p><div class="fig"><b>7.5亿吨/年</b><span>煤炭产能</span></div><div class="fig"><b>78座</b><span>在产煤矿</span></div><div class="fig"><b>27座</b><span>千万吨级以上煤矿</span></div></div></div><div class="biz-panel" role="tabpanel" data-biz-panel="电力"><div class="biz-fig"><svg class="biz-img" viewBox="0 0 200 160" role="img" aria-label="电力板块示意图"><defs><linearGradient id="g电" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a5c"/><stop offset="1" stop-color="#4fa3e3"/></linearGradient></defs><rect width="200" height="160" rx="10" fill="url(#g电)"/><path d="M75 20l-35 70h30l-20 60 65-80H80l25-50z" fill="#fff" opacity=".8"/></svg></div><div class="biz-body"><h3>电力板块</h3><p>湖北鑫福地公司是全球规模最大的火力发电公司、风力发电公司，建成涵盖风能、太阳能、潮汐能、地热能在内的新能源产业体系。截至2026年6月，公司在运发电装机40205万千瓦，约占全国的9.9%。火电装机23313万千瓦，可再生能源装机16892万千瓦，其中水电装机2318万千瓦，风电装机7423万千瓦，太阳能发电装机7150万千瓦。</p><div class="fig"><b>40205万千瓦</b><span>在运发电装机</span></div><div class="fig"><b>23313万千瓦</b><span>火电装机</span></div><div class="fig"><b>16892万千瓦</b><span>可再生能源装机</span></div></div></div><div class="biz-panel" role="tabpanel" data-biz-panel="化工"><div class="biz-fig"><svg class="biz-img" viewBox="0 0 200 160" role="img" aria-label="化工板块示意图"><defs><linearGradient id="g化" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a44"/><stop offset="1" stop-color="#4fc3a1"/></linearGradient></defs><rect width="200" height="160" rx="10" fill="url(#g化)"/><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6"><circle cx="60" cy="70" r="24"/><circle cx="130" cy="50" r="18"/><circle cx="110" cy="120" r="26"/><path d="M78 82l24 26M112 66l-4 30M146 62l-18 40"/></g></svg></div><div class="biz-body"><h3>化工板块</h3><p>湖北鑫福地公司是全球规模最大的煤制油煤化工公司，建成世界首套煤直接液化百万吨级示范工程、世界首套包头60万吨/年煤制烯烃、全球单体规模最大400万吨/年煤炭间接液化项目。截至2025年底，油品化工品产能达2918万吨/年，煤制油产能达到全国煤基油品总产能的65%。</p><div class="fig"><b>2918万吨/年</b><span>油品化工品产能</span></div><div class="fig"><b>65%</b><span>煤制油占全国煤基油品产能比例</span></div><div class="fig"><b>3项</b><span>世界首套/单体最大示范工程</span></div></div></div><div class="biz-panel" role="tabpanel" data-biz-panel="运输"><div class="biz-fig"><svg class="biz-img" viewBox="0 0 200 160" role="img" aria-label="运输板块示意图"><defs><linearGradient id="g运" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2f4a"/><stop offset="1" stop-color="#d9a441"/></linearGradient></defs><rect width="200" height="160" rx="10" fill="url(#g运)"/><g fill="#fff" fill-opacity=".8"><rect x="20" y="90" width="55" height="40" rx="6"/><rect x="85" y="75" width="70" height="55" rx="6"/><circle cx="40" cy="140" r="10"/><circle cx="65" cy="140" r="10"/><circle cx="105" cy="140" r="10"/><circle cx="135" cy="140" r="10"/></g></svg></div><div class="biz-body"><h3>运输板块</h3><p>截至2025年底，湖北鑫福地公司铁路运营里程达4251公里（其中一体化铁路2708公里），运输能力6.05亿吨；拥有专业煤炭港口（码头）3个，吞吐量2.9亿吨；自有船舶数量68艘，航运量2.77亿吨。神朔、朔黄铁路是党的十四大确定的四大跨世纪工程之一，是我国“西煤东运”的第二条大通道。</p><div class="fig"><b>4251公里</b><span>铁路运营里程</span></div><div class="fig"><b>2.9亿吨</b><span>港口吞吐量</span></div><div class="fig"><b>68艘</b><span>自有船舶</span></div></div></div></div>
+    <div class="sec-head">
+      <h2>公司业务</h2>
+      <span class="sec-note">电力工程 · 新能源建设 · 专业施工 · 项目配套</span>
+      <a class="more" href="公司业务.html">查看全部 ＋</a>
+    </div>
+    <p class="lead">公司以电力线路、电力设备、机电设备安装与技术服务为基础，统筹太阳能、风能等新能源工程，以及照明、环保、消防、电子智能化施工和项目管理配套，为客户提供节能优质的工程实施方案。</p>
+    <div class="home-biz-grid">
+      <article class="home-biz-card">
+        <div class="home-biz-head">
+          <span class="home-biz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>
+          </span>
+          <h3>电力与机电工程<small>线路设备安装 · 施工总承包</small></h3>
+        </div>
+        <p class="home-biz-desc">面向电力线路、电力设备、机电设备及高低压配电系统，提供安装、施工、调试与技术服务，并依托电力工程施工总承包能力和设备材料供应能力，支撑项目从方案实施到稳定交付。</p>
+        <ul class="home-biz-list">
+          <li>电力线路、电力设备安装及技术服务</li>
+          <li>机电设备安装、调试与技术服务</li>
+          <li>电力工程施工总承包及相关施工组织</li>
+          <li>高低压配电设备、电缆桥架销售与配套</li>
+        </ul>
+        <a class="home-biz-more" href="公司业务.html">查看业务详情 →</a>
+      </article>
+
+      <article class="home-biz-card">
+        <div class="home-biz-head">
+          <span class="home-biz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M4.2 4.2l1.4 1.4M10.4 10.4l1.4 1.4M11.8 4.2l-1.4 1.4M5.6 10.4l-1.4 1.4"/><path d="M14 17c2.5-2.2 5-2.2 7 0-2 2.2-4.5 2.2-7 0zM14 20.5c2.5-2.2 5-2.2 7 0"/></svg>
+          </span>
+          <h3>新能源工程<small>太阳能 · 风能 · 建设运维</small></h3>
+        </div>
+        <p class="home-biz-desc">围绕太阳能、风能等清洁能源项目，提供工程安装、施工、技术咨询及新能源技术开发、推广、建设和维护服务，协助客户构建低碳、节能、可持续的能源应用体系。</p>
+        <ul class="home-biz-list">
+          <li>太阳能工程安装、施工及技术咨询</li>
+          <li>风能工程安装、施工及技术咨询</li>
+          <li>新能源项目技术开发、咨询与推广</li>
+          <li>新能源项目建设、维护与持续服务</li>
+        </ul>
+        <a class="home-biz-more" href="公司业务.html">查看业务详情 →</a>
+      </article>
+
+      <article class="home-biz-card">
+        <div class="home-biz-head">
+          <span class="home-biz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-5 8 5v11"/><path d="M8 21v-6h8v6M8 11h.01M12 11h.01M16 11h.01"/></svg>
+          </span>
+          <h3>专业工程施工<small>照明 · 环保 · 消防 · 智能化</small></h3>
+        </div>
+        <p class="home-biz-desc">覆盖城市及道路照明、环保、消防、电子智能化等工程领域，以多专业施工协同和标准化现场管理，服务城市建设、产业园区、公共建筑及配套设施等应用场景。</p>
+        <ul class="home-biz-list">
+          <li>城市及道路照明工程施工</li>
+          <li>环保工程施工与配套实施</li>
+          <li>消防工程施工及消防器材配套</li>
+          <li>电子智能化工程施工与系统集成配合</li>
+        </ul>
+        <a class="home-biz-more" href="公司业务.html">查看业务详情 →</a>
+      </article>
+
+      <article class="home-biz-card">
+        <div class="home-biz-head">
+          <span class="home-biz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h4"/><path d="M5 8H3v11h4M19 8h2v11h-4"/></svg>
+          </span>
+          <h3>管理与配套服务<small>咨询管理 · 劳务 · 设备销售</small></h3>
+        </div>
+        <p class="home-biz-desc">以建设工程项目咨询、项目管理、建筑劳务分包和设备材料销售为支撑，统筹方案、人员、材料与施工进度，为客户提供节能优质的一体化施工方案。</p>
+        <ul class="home-biz-list">
+          <li>建设工程项目咨询与技术方案支持</li>
+          <li>建设工程项目管理及施工组织协调</li>
+          <li>建筑劳务分包与施工资源组织</li>
+          <li>机电设备、消防器材、电缆桥架销售</li>
+        </ul>
+        <a class="home-biz-more" href="公司业务.html">查看业务详情 →</a>
+      </article>
+    </div>
+    <div class="home-biz-cta">
+      <div>
+        <b>需要定制节能优质施工方案？</b>
+        <span>从现场勘察、方案编制、设备配套、施工调试到后期运维，提供全过程工程服务。</span>
+      </div>
+      <a href="公司业务.html">进入公司业务页</a>
+    </div>
   </div>
 </section>
 
@@ -153,7 +268,7 @@
     </div>
     <div class="col-card">
       <h3>社会责任</h3>
-      <p>坚守人民至上理念，在携手伙伴共赢、助力员工成长、推进乡村振兴、投身社会公益等多方面履责担当，创享共富美好生活的无限未来，塑造湖北鑫福地公司“全球可持续能源典范”品牌。</p>
+      <p>坚守人民至上理念，在携手伙伴共赢、助力员工成长、推进乡村振兴、投身社会公益等多方面履责担当，创享共富美好生活的无限未来，塑造湖北鑫福地公司“全球可持续能源建设典范”品牌。</p>
       <a class="more" href="社会责任.html">进入栏目 ＋</a>
     </div>
   </div>
