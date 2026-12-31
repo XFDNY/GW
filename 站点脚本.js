@@ -73,6 +73,61 @@
  bindTabs('.biz-tab', '.biz-panel');
  bindTabs('.btab', '.bpanel');
 
+ /* 资讯数据渲染：列表与首页内容由 资讯数据.js 驱动，用 资讯管理.html 可视化更新 */
+ var NEWS = (window.XFD_NEWS && Array.isArray(window.XFD_NEWS.items)) ? window.XFD_NEWS.items : null;
+ function newsEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+   return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+ }
+ function newsSorted(items) {
+  return items.slice().sort(function (a, b) {
+   if (!!b.top !== !!a.top) return (b.top ? 1 : 0) - (a.top ? 1 : 0);
+   return String(b.date || '').localeCompare(String(a.date || '')) || (b.id || 0) - (a.id || 0);
+  });
+ }
+ if (NEWS) {
+  var sortedNews = newsSorted(NEWS);
+  var newsListEl = document.getElementById('newsList');
+  if (newsListEl) {
+   newsListEl.innerHTML = sortedNews.map(function (x) {
+    var href = x.link || ('资讯动态.html?q=' + encodeURIComponent(x.title || ''));
+    return '<li class="news-row" data-cat="' + newsEsc(x.cat) + '" data-text="' + newsEsc((x.title || '') + (x.cat || '') + (x.summary || '')) + '">' +
+     '<span class="nr-cat">' + newsEsc(x.cat) + '</span>' +
+     '<a class="nr-title" href="' + newsEsc(href) + '">' + newsEsc(x.title) + '</a>' +
+     '<span class="nr-date">' + newsEsc(String(x.date || '').slice(5)) + '</span></li>';
+   }).join('') || '<li class="no-result">暂无资讯，敬请期待。</li>';
+   var pagerEl = document.querySelector('.pager');
+   if (pagerEl) pagerEl.style.display = 'none';
+  }
+  var homeCards = document.querySelector('.top-cards');
+  var homePanes = document.querySelectorAll('.npane');
+  if (homeCards && homePanes.length) {
+   var featured = sortedNews.filter(function (x) { return x.summary; }).slice(0, 3);
+   if (!featured.length) featured = sortedNews.slice(0, 3);
+   homeCards.innerHTML = featured.map(function (x) {
+    var href = x.link || ('资讯动态.html?q=' + encodeURIComponent(x.title || ''));
+    return '<a class="top-news" href="' + newsEsc(href) + '">' +
+     '<span class="tn-tag">' + newsEsc(x.cat) + '</span>' +
+     '<span class="tn-date">' + newsEsc(x.date) + '</span>' +
+     '<span class="tn-title">' + newsEsc(x.title) + '</span>' +
+     '<span class="tn-desc">' + newsEsc(x.summary || '') + '</span></a>';
+   }).join('');
+   var paneKeys = { group: '公司要闻', company: '综合新闻', media: '媒体聚焦', sasac: '国资动态' };
+   Array.prototype.forEach.call(homePanes, function (p) {
+    var key = p.getAttribute('data-pane');
+    var cat = paneKeys[key] || key;
+    var rows = sortedNews.filter(function (x) { return x.cat === cat; }).slice(0, 8);
+    p.innerHTML = rows.map(function (x) {
+     var href = x.link || ('资讯动态.html?q=' + encodeURIComponent(x.title || ''));
+     return '<li data-kind="' + newsEsc(key) + '" data-text="' + newsEsc((x.title || '') + ' ' + (x.summary || '')) + '">' +
+      '<a href="' + newsEsc(href) + '"><span class="li-date">' + newsEsc(String(x.date || '').slice(5)) + '</span>' +
+      '<span class="li-title">' + newsEsc(x.title) + '</span></a></li>';
+    }).join('') || '<li class="no-result">该分类暂无资讯。</li>';
+   });
+  }
+ }
+
  /* 资讯分类筛选 */
  var list = document.getElementById('newsList');
  var filter = document.getElementById('newsFilter');
